@@ -1,7 +1,6 @@
-package main
+package one
 
 import (
-	"fmt"
 	"maps"
 	"slices"
 	"strconv"
@@ -33,7 +32,7 @@ const _testInput = `57
 43
 76`
 
-func main() {
+func One() int {
 	input := aoc.GetInput(1, false, _testInput)
 	freq := map[int]int{}
 	lines := strings.Split(input, "\n")
@@ -45,5 +44,5 @@ func main() {
 	slices.SortFunc(groups, func(a, b util.Tuple[int, int]) int {
 		return a.Right - b.Right
 	})
-	fmt.Println(groups[0].Left * groups[1].Left * groups[2].Left)
+	return groups[0].Left * groups[1].Left * groups[2].Left
 }
