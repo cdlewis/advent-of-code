@@ -12,6 +12,7 @@ jobs:
         with:
           userId: 2626651
           leaderboardId: 2626651
+          year: 2026
           sessionCookie: ${{ secrets.AOC_SESSION }}
 
       - uses: stefanzweifel/git-auto-commit-action@v4
