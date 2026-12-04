@@ -2,6 +2,7 @@ package grid
 
 import (
 	"fmt"
+	"iter"
 	"math"
 	"strings"
 
@@ -109,6 +110,18 @@ func (g Grid[T]) Find(needle T) (Point, bool) {
 	}
 
 	return Point{}, false
+}
+
+func (g Grid[T]) Points() iter.Seq[Point] {
+	return func(yield func(Point) bool) {
+		for i := 0; i < len(g); i++ {
+			for j := 0; j < len(g[i]); j++ {
+				if !yield(Point{i, j}) {
+					return
+				}
+			}
+		}
+	}
 }
 
 func (g Grid[T]) Print() {
